@@ -112,6 +112,23 @@ curl "https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.<�
 
 ---
 
+---
+
+## 免费目录补充清单（不花钱）
+
+| 目录 | 免费入口 | 说明 | 付费项（可跳过） |
+|---|---|---|---|
+| PulseMCP | 自动同步官方 Registry | 无需提交，等几天 | — |
+| Glama | https://glama.ai/mcp/servers 搜 `mcp-grader` → Claim | GitHub 登录认领；公开仓库会被自动索引 | — |
+| MCP Market | https://mcpmarket.com/submit | 提交 GitHub repo 或远程 URL；免费提交 | $29 24h 加急可选 |
+| mcpservers.org | mcpservers.org 提交页 | 免费审核约 2 周 | $39 加急可选 |
+| MCP Hunter | https://mcp-hunter.com/submit | 每周榜单，10 个免费名额，人工审核 | $19 featured 可选 |
+| Smithery | https://smithery.ai/new | 发布远程 HTTPS URL；免费 | — |
+| awesome-mcp-servers | https://github.com/punkpeye/awesome-mcp-servers 提 PR | README 加一行（按格式） | — |
+| ModelScope MCP 广场 | https://www.modelscope.cn/mcp | 国内可提交（需登录） | — |
+
+> mcp.so 已改为付费（$69/$99），不做；Claude Directory 提交免费但需付费 Claude 计划账号。
+
 ## 5. Claude Connectors Directory
 
 官方文档：`claude.com/docs/connectors/building/submission`
