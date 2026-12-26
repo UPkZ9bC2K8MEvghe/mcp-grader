@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy Policy — MCP Grader</title>
+  <link rel="stylesheet" href="/styles.css">
+  <style>
+    .legal { max-width: 760px; margin: 0 auto; padding: 20px 24px 72px; }
+    .legal h1 { font-size: clamp(30px, 5vw, 44px); margin: 24px 0 6px; }
+    .legal .updated { color: var(--dim); font-size: 13px; margin-bottom: 28px; }
+    .legal h2 { font-size: 18px; margin: 32px 0 10px; letter-spacing: -0.01em; }
+    .legal p, .legal li { color: var(--muted); font-size: 14.5px; line-height: 1.7; }
+    .legal ul { padding-left: 20px; margin: 8px 0; }
+    .legal code { font-family: var(--mono); font-size: 0.92em; background: var(--panel-2); padding: 1px 5px; border-radius: 5px; }
+    .legal a { color: var(--accent); }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">MG</span><span>MCP Grader</span></a>
+    <nav class="nav-links">
+      <a href="/">Scanner</a>
+      <a href="/r/sample">Sample report</a>
+    </nav>
+  </header>
+  <main class="legal">
+    <h1>Privacy Policy</h1>
+    <p class="updated">Last updated: 2026-12-26</p>
+
+    <p>MCP Grader is a free tool that grades remote MCP servers. This policy explains what data is processed when you use the website, the API, or the MCP endpoint at <code>/mcp</code>.</p>
+
+    <h2>What we collect</h2>
+    <ul>
+      <li><strong>Scan data:</strong> the endpoint URL you submit (stored without its query string), the server metadata returned by its <code>tools/list</code> (server name, version, tool names, descriptions and input schemas), and the generated report (scores, issues, fixes). Reports are stored for up to 30 days and are readable by anyone who has the unlisted share link (<code>/r/&lt;id&gt;</code>).</li>
+      <li><strong>Access tokens:</strong> an optional Bearer token is forwarded to the server you ask us to scan for the duration of that scan only. Tokens are never stored or logged.</li>
+      <li><strong>Email address:</strong> only if you voluntarily submit it (waitlist or report follow-up). It is stored to contact you about MCP Grader and is not sold or shared.</li>
+      <li><strong>Technical logs:</strong> our hosting provider (Cloudflare) processes standard request logs (IP address, user agent, timestamp) for security and rate limiting.</li>
+    </ul>
+
+    <h2>What we do not collect</h2>
+    <ul>
+      <li>No accounts, no cookies, no analytics or advertising trackers.</li>
+      <li>We do not access the contents of your conversations with Claude or any other AI client.</li>
+      <li>We do not collect payment information (the service is free during beta).</li>
+    </ul>
+
+    <h2>Third parties</h2>
+    <ul>
+      <li><strong>Cloudflare</strong> hosts the service and stores reports in Workers KV.</li>
+      <li><strong>DNS lookups:</strong> to block private/internal network targets, the Node deployment resolves hostnames using system DNS or Cloudflare DNS over HTTPS.</li>
+      <li><strong>Optional LLM selection test:</strong> if the operator configures an LLM provider, tool names, descriptions, schemas and up to 10 derived test intents are sent to that provider to measure tool-selection accuracy. The site header and report label show when an LLM was used.</li>
+    </ul>
+
+    <h2>Data retention and deletion</h2>
+    <p>Reports expire automatically after 30 days. Waitlist emails are kept until you ask us to delete them. To request deletion of a report or your email address, contact us at the address below and include the report link or email you used.</p>
+
+    <h2>Security</h2>
+    <p>Connections use HTTPS. The scanner blocks private, loopback and metadata network addresses and does not follow redirects. No method of transmission or storage is completely secure; do not submit secrets other than a scoped, revocable Bearer token for a server you own or are authorized to test.</p>
+
+    <h2>Children</h2>
+    <p>The service is intended for developers and is not directed to children under 13.</p>
+
+    <h2>Changes and contact</h2>
+    <p>We may update this policy; the date above will change. Questions or deletion requests: <a href="mailto:Heihei1234@2925.com">Heihei1234@2925.com</a>.</p>
+  </main>
+  <footer class="footer">
+    <span>MCP Grader · <a href="/" style="color: var(--muted)">Scanner</a> · <a href="/privacy.html" style="color: var(--muted)">Privacy</a></span>
+  </footer>
+</body>
+</html>

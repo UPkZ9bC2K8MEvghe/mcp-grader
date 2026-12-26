@@ -1,0 +1,28 @@
+{
+  "name": "mcp-grader",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Scan any remote MCP server: tool quality, schema hygiene, token budget, selection rate.",
+  "scripts": {
+    "start": "node server.mjs",
+    "dev": "node --watch server.mjs",
+    "mock": "node scripts/mock-server.mjs",
+    "scan": "node scripts/scan.mjs",
+    "cf:dev": "wrangler dev",
+    "cf:deploy": "wrangler deploy",
+    "cf:dry": "wrangler deploy --dry-run --outdir dist",
+    "test": "node --test test/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "express": "^5.3.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "wrangler": "^4.177.0"
+  }
+}

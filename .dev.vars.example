@@ -1,0 +1,6 @@
+# Local-dev only for `wrangler dev` (copy to .dev.vars). Never set ALLOW_LOCAL in production.
+ALLOW_LOCAL=1
+# Optional: real LLM selection test
+# LLM_API_KEY=
+# LLM_MODEL=
+# LLM_BASE_URL=https://api.openai.com/v1

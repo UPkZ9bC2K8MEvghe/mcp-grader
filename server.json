@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.UPkZ9bC2K8MEvghe/mcp-grader",
+  "title": "MCP Grader",
+  "description": "Grade any remote MCP server: tool quality, schema hygiene, selection rate.",
+  "version": "0.1.0",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp-grader.yunqi-studyroom-9f3a.workers.dev/mcp"
+    }
+  ],
+  "repository": {
+    "url": "https://github.com/UPkZ9bC2K8MEvghe/mcp-grader",
+    "source": "github"
+  },
+  "websiteUrl": "https://mcp-grader.yunqi-studyroom-9f3a.workers.dev"
+}

@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MCP Grader — Will your MCP server get picked?</title>
+  <meta name="description" content="Scan any remote MCP server: tool description quality, schema hygiene, token budget and simulated selection rate, with concrete fixes.">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="nav">
+    <a class="brand" href="/" data-link>
+      <span class="brand-mark" aria-hidden="true">MG</span>
+      <span>MCP Grader</span>
+    </a>
+    <nav class="nav-links">
+      <a href="/r/sample" data-link>Sample report</a>
+      <a href="https://modelcontextprotocol.io" rel="noreferrer" target="_blank">MCP spec</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="home" class="home">
+      <div class="hero">
+        <span class="eyebrow">MCP server quality scan</span>
+        <h1>Will your <span class="grad">MCP server</span> get picked?</h1>
+        <p class="lede">Paste a remote MCP endpoint. Get a 0–100 score on tool descriptions, schema hygiene, token budget and simulated tool-selection rate — with concrete fixes for every weak tool.</p>
+
+        <form id="scan-form" class="scan-card" autocomplete="off">
+          <label for="url">MCP endpoint URL</label>
+          <div class="scan-row">
+            <input id="url" name="url" type="url" placeholder="https://mcp.example.com/mcp" required spellcheck="false">
+            <button type="submit" id="scan-btn">Scan server</button>
+          </div>
+          <details class="token-details">
+            <summary>Add a Bearer token (optional, never stored)</summary>
+            <input id="token" name="token" type="password" placeholder="Bearer token" spellcheck="false">
+          </details>
+          <p class="hint">Remote Streamable HTTP or SSE servers · https only · we don't store your URL or token.</p>
+        </form>
+
+        <div id="scan-error" class="alert hidden" role="alert"></div>
+
+        <div class="trust-row">
+          <div><strong>5</strong><span>quality dimensions</span></div>
+          <div><strong>18</strong><span>automated checks</span></div>
+          <div><strong>0</strong><span>accounts needed</span></div>
+        </div>
+      </div>
+
+      <section class="how">
+        <h2>What you get</h2>
+        <div class="how-grid">
+          <article class="how-card">
+            <h3>Tool clarity</h3>
+            <p>Descriptions that actually tell a model what the tool does, when to use it, and what it returns.</p>
+          </article>
+          <article class="how-card">
+            <h3>Schema hygiene</h3>
+            <p>Parameter descriptions, types, enums, invalid <code>required</code> lists and parameter bloat.</p>
+          </article>
+          <article class="how-card">
+            <h3>Selection test</h3>
+            <p>Name-derived intents matched against your whole catalog to expose overlapping or vague tools.</p>
+          </article>
+          <article class="how-card">
+            <h3>Token budget</h3>
+            <p>How much every request pays for your tool list in context, and when to split the server.</p>
+          </article>
+        </div>
+        <p class="disclaimer">MCP Grader is an independent heuristic analyzer. It is not an official MCP certification, and the selection test is a deterministic simulation — not an LLM judge.</p>
+      </section>
+
+      <section class="pricing hidden" id="pricing">
+        <div class="pricing-head">
+          <h2>Simple pricing</h2>
+          <p>Free to scan. Pay when you ship MCP servers for a living.</p>
+        </div>
+        <div class="price-grid">
+          <article class="price-card">
+            <h3>Free</h3>
+            <div class="price"><strong>$0</strong><span>forever</span></div>
+            <ul>
+              <li>Unlimited public scans</li>
+              <li>Heuristic selection test</li>
+              <li>Shareable report + Markdown / JSON</li>
+            </ul>
+            <a class="btn" href="#scan-form">Scan a server</a>
+          </article>
+          <article class="price-card featured">
+            <span class="tag">Most popular</span>
+            <h3>Pro</h3>
+            <div class="price"><strong>$29</strong><span>/ month · per server</span></div>
+            <ul>
+              <li>LLM selection test (real model)</li>
+              <li>Re-scan history &amp; score diffs</li>
+              <li>CLI + CI check with min-score gate</li>
+              <li>Priority email support</li>
+            </ul>
+            <button class="btn btn-primary" type="button" data-waitlist="pro">Join Pro waitlist</button>
+          </article>
+          <article class="price-card">
+            <h3>Team</h3>
+            <div class="price"><strong>$99</strong><span>/ month · up to 5 servers</span></div>
+            <ul>
+              <li>Everything in Pro</li>
+              <li>Team share links &amp; labels</li>
+              <li>Report export (PDF / Markdown)</li>
+              <li>Invoice billing</li>
+            </ul>
+            <button class="btn" type="button" data-waitlist="team">Join Team waitlist</button>
+          </article>
+        </div>
+        <form id="waitlist-form" class="waitlist" autocomplete="off">
+          <select id="waitlist-plan" aria-label="Plan">
+            <option value="pro">Pro — $29/mo</option>
+            <option value="team">Team — $99/mo</option>
+          </select>
+          <input id="waitlist-email" type="email" placeholder="you@company.com" required aria-label="Email">
+          <button type="submit" class="btn btn-primary">Join waitlist</button>
+          <span id="waitlist-ok" class="lead-ok hidden">You're on the list — we'll email you when Pro opens.</span>
+        </form>
+        <p class="disclaimer">Early access: Pro / Team are free during beta; waitlist emails are used only to contact you about MCP Grader.</p>
+      </section>
+    </section>
+
+    <section id="report" class="report hidden" aria-live="polite"></section>
+  </main>
+
+  <footer class="footer">
+    <span>MCP Grader · heuristic analysis, no data stored beyond the shareable report · <a href="/privacy.html" style="color: var(--muted)">Privacy</a></span>
+  </footer>
+
+  <script src="/app.js" type="module"></script>
+</body>
+</html>
