@@ -13,8 +13,8 @@
 | GitHub 公开仓库 | ✅ https://github.com/UPkZ9bC2K8MEvghe/mcp-grader |
 | 官方 MCP Registry | ✅ 已发布 `io.github.UPkZ9bC2K8MEvghe/mcp-grader@0.1.0`（active） |
 | PulseMCP | ⏳ 等待自动同步（无需操作） |
-| Glama | ⬜ 需 GitHub 登录后 Claim |
-| mcp.so | ⬜ 需在网站提交表单 |
+| Glama | ⬜ 需 GitHub 登录后 Claim（https://glama.ai/mcp/servers 搜 mcp-grader） |
+| mcp.so | ⬜ **现已收费**：Standard Listing $69 一次性 / Launch Boost $99（https://mcp.so/submit?type=remote-server），需要付款决定 |
 | Claude Connectors Directory | ⬜ 需付费 Claude 计划登录 `claude.ai/directory/manage` 提交 |
 | r/mcp | ⬜ 需 Reddit 账号发帖（首页 pricing/waitlist 区块已隐藏） |
 
@@ -101,11 +101,14 @@ curl "https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.<�
 
 ---
 
-## 4. mcp.so
+## 4. mcp.so（2026-12 起收费）
 
-1. 打开 mcp.so 的 **Submit your project** 页面（也可在其 GitHub 仓库提 issue）
-2. 填写：类型（MCP Server / Remote endpoint）、名称、GitHub repo、远程地址 `https://你的域名/mcp`、简介、分类
-3. 提交后确认上线（mcp.so 为即时发布/审核后上线）
+1. 打开 `https://mcp.so/submit?type=remote-server`（或 `/submit?type=server` 填 GitHub 仓库）
+2. 填 Repository URL（`https://github.com/UPkZ9bC2K8MEvghe/mcp-grader`），会自动读取 README
+3. 选择套餐并付款：
+   - Standard Listing **$69** 一次性：即时发布 + Verified 徽章 + dofollow 链接
+   - Launch Boost **$99**：额外 Featured 徽章 + 首页池 + 更高排名
+4. 是否值得付费需自行决定；官方 Registry + Glama + PulseMCP + Claude Directory 均为免费渠道
 
 ---
 
