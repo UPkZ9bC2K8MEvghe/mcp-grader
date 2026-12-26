@@ -4,5 +4,6 @@ data/*
 .env
 .dev.vars
 .wrangler/
+.tools/
 dist/
 *.log
