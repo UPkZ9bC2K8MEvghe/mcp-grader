@@ -54,11 +54,11 @@ npx wrangler deploy                        # 得到 https://mcp-grader.<子域>.
 
 ```bash
 # 工具列表
-curl -s -X POST https://你的域名/mcp -H 'Content-Type: application/json' \
+curl -s -X POST https://mcp-grader.yunqi-studyroom-9f3a.workers.dev/mcp -H 'Content-Type: application/json' \
   -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'
 
 # 自扫（应 ≥ 85 分）
-npm run scan -- https://你的域名/mcp --min-score=85
+npm run scan -- https://mcp-grader.yunqi-studyroom-9f3a.workers.dev/mcp --min-score=85
 ```
 
 然后创建**公开的 GitHub 仓库**（加 MIT LICENSE，README 已就绪）并推送 —— Glama 靠它索引、Registry 的 `repository` 字段要填它、r/mcp 也需要它。
@@ -131,14 +131,14 @@ curl "https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.<�
 
 1. 打开 `claude.ai/directory/manage` → **Submit new** → **MCP connector**
 2. 共 10 步：Connection → Tools → Listing → Use cases → Company → Authentication → Data handling → Test & launch → Compliance（7 项确认）→ Review & submit
-3. Connection：粘贴 `https://你的域名/mcp`
+3. Connection：粘贴 `https://mcp-grader.yunqi-studyroom-9f3a.workers.dev/mcp`
 4. Tools：从线上 server 自动同步，检查是否有缺 title/annotation 的告警
 5. Listing 建议：
    - Name：`MCP Grader`
    - One-liner：`Grade any remote MCP server: scores, top fixes, selection test.`
    - Categories：Developer Tools / AI / Testing
    - Docs URL：GitHub README
-   - Privacy URL：`https://你的域名/privacy`
+   - Privacy URL：`https://mcp-grader.yunqi-studyroom-9f3a.workers.dev/privacy`
 6. Authentication：无认证（No authentication）
 7. Data handling：API 为你自己所有（your own API）
 8. Test & launch：确认已逐个调用 `grade_mcp_server`、`get_grade_report`（传 `sample`）、`get_grading_rubric`
@@ -181,7 +181,7 @@ curl "https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.<�
 > - My own /mcp endpoint: 96/100 (A)
 > - A demo shop server with 4 sloppy tools: 69/100 (C), top issues: missing description, invalid `required`, generic names
 >
-> It's free, no signup: https://你的域名  (add as custom connector: https://你的域名/mcp ; source: https://github.com/你的用户名/mcp-grader)
+> It's free, no signup: https://mcp-grader.yunqi-studyroom-9f3a.workers.dev  (add as custom connector: https://mcp-grader.yunqi-studyroom-9f3a.workers.dev/mcp ; source: https://github.com/UPkZ9bC2K8MEvghe/mcp-grader)
 >
 > I'd love feedback: what checks am I missing, and does the selection test match what you see in practice? (I built this — no affiliation with anyone else.)
 
