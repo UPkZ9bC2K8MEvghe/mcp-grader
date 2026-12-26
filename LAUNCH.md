@@ -13,8 +13,12 @@
 | GitHub 公开仓库 | ✅ https://github.com/UPkZ9bC2K8MEvghe/mcp-grader |
 | 官方 MCP Registry | ✅ 已发布 `io.github.UPkZ9bC2K8MEvghe/mcp-grader@0.1.0`（active） |
 | PulseMCP | ⏳ 等待自动同步（无需操作） |
-| Glama | ⬜ 需 GitHub 登录后 Claim（https://glama.ai/mcp/servers 搜 mcp-grader） |
-| mcp.so | ⬜ **现已收费**：Standard Listing $69 一次性 / Launch Boost $99（https://mcp.so/submit?type=remote-server），需要付款决定 |
+| Glama | ✅ 已自动收录 connector：https://glama.ai/mcp/connectors/io.github.UPkZ9bC2K8MEvghe/mcp-grader （Claim 可选，需 GitHub 登录） |
+| mcpservers.org | ✅ 已提交免费收录（页面提示 Submission Successful，2 周内审核） |
+| awesome-remote-mcp-servers | ⏳ 已提 PR：https://github.com/punkpeye/awesome-remote-mcp-servers/pull/10325 （等 CI/维护者审核） |
+| mcp.so | ⬜ **已改付费**：Standard $69 / Launch Boost $99（跳过） |
+| MCP Market | ⬜ **已改付费**：$29 一次性（提交后跳 Stripe，跳过） |
+| MCP Hunter / Smithery / ModelScope | ⬜ 需 GitHub/Google/ModelScope 登录，未做 |
 | Claude Connectors Directory | ⬜ 需付费 Claude 计划登录 `claude.ai/directory/manage` 提交 |
 | r/mcp | ⬜ 需 Reddit 账号发帖（首页 pricing/waitlist 区块已隐藏） |
 
@@ -119,12 +123,12 @@ curl "https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.<�
 | 目录 | 免费入口 | 说明 | 付费项（可跳过） |
 |---|---|---|---|
 | PulseMCP | 自动同步官方 Registry | 无需提交，等几天 | — |
-| Glama | https://glama.ai/mcp/servers 搜 `mcp-grader` → Claim | GitHub 登录认领；公开仓库会被自动索引 | — |
-| MCP Market | https://mcpmarket.com/submit | 提交 GitHub repo 或远程 URL；免费提交 | $29 24h 加急可选 |
-| mcpservers.org | mcpservers.org 提交页 | 免费审核约 2 周 | $39 加急可选 |
-| MCP Hunter | https://mcp-hunter.com/submit | 每周榜单，10 个免费名额，人工审核 | $19 featured 可选 |
-| Smithery | https://smithery.ai/new | 发布远程 HTTPS URL；免费 | — |
-| awesome-mcp-servers | https://github.com/punkpeye/awesome-mcp-servers 提 PR | README 加一行（按格式） | — |
+| Glama | https://glama.ai/mcp/servers 搜 `mcp-grader` → Claim | 已被自动收录为 connector，Claim 需 GitHub 登录 | — |
+| MCP Market | https://mcpmarket.com/submit | **已改为 $29 付费上架**（提交后跳 Stripe），跳过 | — |
+| mcpservers.org | https://mcpservers.org/submit | ✅ 已提交免费审核（2 周内） | $39 加急可选 |
+| MCP Hunter | https://mcp-hunter.com/submit | 需 GitHub/Google 登录，每周 10 个免费名额 | $19 featured 可选 |
+| Smithery | https://smithery.ai | 需登录 | — |
+| awesome-remote-mcp-servers | https://github.com/punkpeye/awesome-remote-mcp-servers 提 PR | ✅ 已提 PR #10325（需先有 Glama connector + 网站反链） | — |
 | ModelScope MCP 广场 | https://www.modelscope.cn/mcp | 国内可提交（需登录） | — |
 
 > mcp.so 已改为付费（$69/$99），不做；Claude Directory 提交免费但需付费 Claude 计划账号。
