@@ -2,6 +2,10 @@
 
 **Will your MCP server get picked?** Paste a remote MCP endpoint and get a 0–100 score on tool descriptions, schema hygiene, token budget and simulated tool-selection rate — with concrete fixes for every weak tool.
 
+- Live site: https://mcp-grader.yunqi-studyroom-9f3a.workers.dev
+- MCP endpoint (add as a custom connector): https://mcp-grader.yunqi-studyroom-9f3a.workers.dev/mcp
+- Official MCP Registry: `io.github.UPkZ9bC2K8MEvghe/mcp-grader`
+
 > 中文速览：面向 MCP Server 开发者/数据商的免费体检工具。输入远程 MCP 地址 → 抓取 `tools/list` → 输出总分/分级、5 个维度分、18 项检查、选择率模拟、每工具问题与改写建议，可导出 Markdown/JSON 并生成分享链接。零数据授权、零合规风险，1–2 周可上线。
 
 ## Quickstart

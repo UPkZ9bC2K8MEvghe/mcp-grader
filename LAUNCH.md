@@ -3,6 +3,23 @@
 > 目标：把 MCP Grader 部署到 Cloudflare Workers，并提交到官方 MCP Registry、Glama、PulseMCP、mcp.so、Claude Connectors Directory，最后发到 r/mcp。
 > 更新时间：2026-12-26
 
+## 当前上线状态（2026-12-26）
+
+| 项目 | 状态 |
+|---|---|
+| Cloudflare Workers 部署 | ✅ https://mcp-grader.yunqi-studyroom-9f3a.workers.dev （KV 已绑定） |
+| MCP 端点 | ✅ https://mcp-grader.yunqi-studyroom-9f3a.workers.dev/mcp |
+| 隐私政策 | ✅ https://mcp-grader.yunqi-studyroom-9f3a.workers.dev/privacy |
+| GitHub 公开仓库 | ✅ https://github.com/UPkZ9bC2K8MEvghe/mcp-grader |
+| 官方 MCP Registry | ✅ 已发布 `io.github.UPkZ9bC2K8MEvghe/mcp-grader@0.1.0`（active） |
+| PulseMCP | ⏳ 等待自动同步（无需操作） |
+| Glama | ⬜ 需 GitHub 登录后 Claim |
+| mcp.so | ⬜ 需在网站提交表单 |
+| Claude Connectors Directory | ⬜ 需付费 Claude 计划登录 `claude.ai/directory/manage` 提交 |
+| r/mcp | ⬜ 需 Reddit 账号发帖（首页 pricing/waitlist 区块已隐藏） |
+
+> 注：`*.workers.dev` 在中国大陆网络通常被 DNS 污染无法直连；海外（Claude、Registry、Glama、Reddit 等）访问正常。如需国内访问，可在 Cloudflare 绑定自定义域名。
+
 ## 0. 前置：已经准备好的东西
 
 | 内容 | 位置 |
