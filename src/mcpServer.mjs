@@ -149,6 +149,7 @@ async function callTool(name, args, ctx) {
         store: ctx.store,
         allowLocal: Boolean(ctx.allowLocal),
         dnsCheck: ctx.dnsCheck !== false,
+        source: 'mcp',
         env: ctx.env || {},
       });
       report.id = id;

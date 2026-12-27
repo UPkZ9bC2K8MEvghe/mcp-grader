@@ -22,7 +22,7 @@ export function buildSampleReport() {
  * Fetch tools from a remote MCP server, analyze them, optionally run the LLM
  * selection test, and persist the report. `store` is { saveReport, getReport, appendLead }.
  */
-export async function scanAndSave({ url, token, store, allowLocal = false, dnsCheck = true, env = {} }) {
+export async function scanAndSave({ url, token, store, allowLocal = false, dnsCheck = true, source = 'unknown', env = {} }) {
   if (typeof url !== 'string' || !url.trim()) {
     throw new AppError('INVALID_URL', 'Enter an MCP server URL, e.g. https://mcp.example.com/mcp');
   }
@@ -50,7 +50,7 @@ export async function scanAndSave({ url, token, store, allowLocal = false, dnsCh
   });
   if (fetched.instructions) report.server.instructions = String(fetched.instructions).slice(0, 2000);
 
-  const saved = await store.saveReport(report);
+  const saved = await store.saveReport(report, { source });
   return { id: saved.id, report: saved };
 }
 

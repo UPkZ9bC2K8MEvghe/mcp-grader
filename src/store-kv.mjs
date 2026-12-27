@@ -9,9 +9,13 @@ function randomId() {
 /** Workers KV-backed store: reports expire after 30 days, leads are kept. */
 export function createKvStore(kv) {
   return {
-    async saveReport(report, id = randomId()) {
+    async saveReport(report, meta = {}) {
+      const id = randomId();
       const record = { ...report, id };
-      await kv.put(`report:${id}`, JSON.stringify(record), { expirationTtl: REPORT_TTL_SECONDS });
+      await kv.put(`report:${id}`, JSON.stringify(record), {
+        expirationTtl: REPORT_TTL_SECONDS,
+        metadata: { createdAt: Date.now(), source: meta.source || 'unknown' },
+      });
       return record;
     },
     async getReport(id) {
@@ -26,7 +30,9 @@ export function createKvStore(kv) {
     },
     async appendLead(lead) {
       const key = `lead:${Date.now()}:${Math.random().toString(36).slice(2, 8)}`;
-      await kv.put(key, JSON.stringify(lead));
+      await kv.put(key, JSON.stringify(lead), {
+        metadata: { createdAt: Date.now(), reportId: String(lead.reportId || '').slice(0, 32) },
+      });
     },
   };
 }

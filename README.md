@@ -97,6 +97,31 @@ For directory listings: `server.json` at the repo root is an official MCP Regist
 | POST | `/api/lead` | `{ email, reportId }` → appends to `data/leads.jsonl` |
 | GET | `/api/health` | health check |
 
+## Weekly usage stats (cron)
+
+A Cloudflare Cron Trigger (`0 1 * * 1` UTC — Mondays 09:00 Beijing time) runs the Worker's `scheduled()` handler:
+
+- Aggregates the last 7 days from KV key metadata (no value reads): scans (`report:*`, broken down by `source`: `web` / `mcp`) and emails/leads (`lead:*`, `waitlist` vs `report`)
+- Saves the summary to `stats:weekly:YYYY-MM-DD` (1-year TTL) and `stats:latest`
+- Logs it: `[mcp-grader] weekly usage ...`
+- Optional: if `STATS_WEBHOOK_URL` is set, POSTs `{ text, stats }` to that URL (Slack/Feishu/Discord webhook friendly)
+
+Read stats (protected by the `ADMIN_TOKEN` secret):
+
+```bash
+curl -H "Authorization: Bearer $ADMIN_TOKEN" https://YOUR_URL/api/stats
+# → { "latest": { reports: { total, inWindow, bySource }, leads: {...}, ... }, "history": [ ... ] }
+```
+
+Local test:
+
+```bash
+npx wrangler dev --test-scheduled
+# create a scan or lead, then trigger the cron manually:
+curl "http://localhost:8787/__scheduled?cron=0+1+*+*+1"
+curl -H "Authorization: Bearer <token>" http://localhost:8787/api/stats
+```
+
 ## Environment
 
 | Variable | Default | Notes |
@@ -110,6 +135,8 @@ For directory listings: `server.json` at the repo root is an official MCP Regist
 | `LLM_MODEL` | — | Optional: model name (required with `LLM_API_KEY`) |
 | `LLM_BASE_URL` | `https://api.openai.com/v1` | Optional: OpenAI-compatible base URL |
 | `LLM_TIMEOUT_MS` | `20000` | Per-LLM-call timeout |
+| `ADMIN_TOKEN` | — | Workers secret: Bearer token for `GET /api/stats` |
+| `STATS_WEBHOOK_URL` | — | Optional: POST weekly stats `{ text, stats }` to this URL |
 
 When `LLM_API_KEY` + `LLM_MODEL` are set, each scan asks the model to pick a tool for up to 10 name-derived intents (temperature 0). If the LLM call fails, the report silently falls back to the heuristic selection test.
 

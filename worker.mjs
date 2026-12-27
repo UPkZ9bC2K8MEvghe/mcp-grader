@@ -2,6 +2,7 @@ import { AppError } from './src/errors.mjs';
 import { createKvStore } from './src/store-kv.mjs';
 import { scanAndSave, loadReport, validateLead, renderMarkdown } from './src/core.mjs';
 import { handleRpc } from './src/mcpServer.mjs';
+import { collectUsageStats, formatStatsText, getStatsHistory } from './src/stats.mjs';
 
 const JSON_HEADERS = { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' };
 const SECURITY_HEADERS = {
@@ -76,6 +77,7 @@ export default {
           store,
           allowLocal: env.ALLOW_LOCAL === '1',
           dnsCheck: false,
+          source: 'web',
           env,
         });
         return json(result);
@@ -105,6 +107,25 @@ export default {
         if (!env.REPORTS) throw new AppError('NOT_CONFIGURED', 'KV binding REPORTS is missing.', 500);
         await store.appendLead(lead);
         return json({ ok: true });
+      }
+
+      if (url.pathname === '/api/stats') {
+        const adminToken = env.ADMIN_TOKEN;
+        const auth = request.headers.get('Authorization') || '';
+        if (!adminToken || auth !== `Bearer ${adminToken}`) {
+          return json({ error: { code: 'UNAUTHORIZED', message: 'Requires Authorization: Bearer <ADMIN_TOKEN>.' } }, 401);
+        }
+        const latestRaw = await env.REPORTS.get('stats:latest');
+        let latest = null;
+        if (latestRaw) {
+          try {
+            latest = JSON.parse(latestRaw);
+          } catch {
+            latest = null;
+          }
+        }
+        const history = await getStatsHistory(env.REPORTS, 12);
+        return json({ latest, history });
       }
 
       if (url.pathname === '/mcp') {
@@ -143,5 +164,31 @@ export default {
       console.error('[mcp-grader] unexpected error:', err);
       return json({ error: { code: 'INTERNAL', message: 'Something went wrong on our side.' } }, 500);
     }
+  },
+
+  // Weekly cron (see wrangler.jsonc triggers.crons): aggregate usage from KV metadata.
+  async scheduled(event, env) {
+    const now = (event && event.scheduledTime) || Date.now();
+    const stats = await collectUsageStats(env.REPORTS, { now });
+    const body = JSON.stringify(stats);
+    const dateKey = new Date(now).toISOString().slice(0, 10);
+    await env.REPORTS.put(`stats:weekly:${dateKey}`, body, { expirationTtl: 60 * 60 * 24 * 365 });
+    await env.REPORTS.put('stats:latest', body);
+
+    const text = formatStatsText(stats);
+    console.log(`[mcp-grader] weekly usage\n${text}`);
+
+    if (env.STATS_WEBHOOK_URL) {
+      try {
+        await fetch(env.STATS_WEBHOOK_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ text, stats }),
+        });
+      } catch (err) {
+        console.warn('[mcp-grader] stats webhook failed:', err && err.message);
+      }
+    }
+    return stats;
   },
 };

@@ -15,8 +15,9 @@ export function newId() {
   return crypto.randomBytes(5).toString('base64url');
 }
 
-export async function saveReport(report, id = newId()) {
+export async function saveReport(report) {
   await ensureDir();
+  const id = newId();
   const record = { ...report, id };
   await fs.writeFile(path.join(DATA_DIR, `report-${id}.json`), JSON.stringify(record), 'utf8');
   return record;
