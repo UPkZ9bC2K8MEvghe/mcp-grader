@@ -18,7 +18,8 @@
 | awesome-remote-mcp-servers | ⏳ 已提 PR：https://github.com/punkpeye/awesome-remote-mcp-servers/pull/10325 （等 CI/维护者审核） |
 | mcp.so | ⬜ **已改付费**：Standard $69 / Launch Boost $99（跳过） |
 | MCP Market | ⬜ **已改付费**：$29 一次性（提交后跳 Stripe，跳过） |
-| MCP Hunter / Smithery / ModelScope | ⬜ 需 GitHub/Google/ModelScope 登录，未做 |
+| MCP Hunter / Smithery | ⬜ 需 GitHub/Google 登录，未做 |
+| ModelScope MCP 广场 | ✅ 已创建：https://www.modelscope.cn/mcp/servers/heihei1234/mcp-grader （Local 标签；部署检测中——workers.dev 国内不可达，托管检测可能不通过） |
 | Claude Connectors Directory | ⬜ 需付费 Claude 计划登录 `claude.ai/directory/manage` 提交 |
 | r/mcp | ⬜ 需 Reddit 账号发帖（首页 pricing/waitlist 区块已隐藏） |
 
@@ -129,7 +130,7 @@ curl "https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.<�
 | MCP Hunter | https://mcp-hunter.com/submit | 需 GitHub/Google 登录，每周 10 个免费名额 | $19 featured 可选 |
 | Smithery | https://smithery.ai | 需登录 | — |
 | awesome-remote-mcp-servers | https://github.com/punkpeye/awesome-remote-mcp-servers 提 PR | ✅ 已提 PR #10325（需先有 Glama connector + 网站反链） | — |
-| ModelScope MCP 广场 | https://www.modelscope.cn/mcp | 国内可提交（需登录） | — |
+| ModelScope MCP 广场 | https://www.modelscope.cn/mcp | ✅ 已用自定义创建提交（heihei1234/mcp-grader，StreamableHTTP 配置）；workers.dev 国内不可达，托管检测可能失败 | — |
 
 > mcp.so 已改为付费（$69/$99），不做；Claude Directory 提交免费但需付费 Claude 计划账号。
 
