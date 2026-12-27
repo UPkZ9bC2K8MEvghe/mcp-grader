@@ -1,9 +1,28 @@
 {
   "name": "mcp-grader",
   "version": "0.1.0",
-  "private": true,
   "type": "module",
   "description": "Scan any remote MCP server: tool quality, schema hygiene, token budget, selection rate.",
+  "license": "MIT",
+  "bin": {
+    "mcp-grader": "bin/mcp-grader.mjs"
+  },
+  "files": [
+    "bin",
+    "src"
+  ],
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "linter",
+    "quality",
+    "evaluation"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/UPkZ9bC2K8MEvghe/mcp-grader.git"
+  },
+  "homepage": "https://mcp-grader.yunqi-studyroom-9f3a.workers.dev",
   "scripts": {
     "start": "node server.mjs",
     "dev": "node --watch server.mjs",

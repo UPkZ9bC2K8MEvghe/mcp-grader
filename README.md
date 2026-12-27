@@ -58,6 +58,21 @@ curl -s -X POST https://YOUR_URL/mcp -H 'Content-Type: application/json' \
 
 For directory listings: `server.json` at the repo root is an official MCP Registry manifest (replace the placeholders first); privacy policy is served at `/privacy`; icon at `/icon.svg`. Full submission checklist (Official Registry, Glama, PulseMCP, mcp.so, Claude Connectors, r/mcp) is in [LAUNCH.md](LAUNCH.md).
 
+### Local (stdio) — via npm
+
+```json
+{
+  "mcpServers": {
+    "mcp-grader": {
+      "command": "npx",
+      "args": ["-y", "mcp-grader"]
+    }
+  }
+}
+```
+
+`npx -y mcp-grader` starts the same 3 tools over stdio (analysis runs in-process; reports stay in memory for the session; `get_grade_report` with `sample` always works). Optional env: `ALLOW_LOCAL=1` to allow scanning localhost servers, `MCP_GRADER_BASE_URL` to override the share-link origin, `LLM_API_KEY` + `LLM_MODEL` to enable the LLM selection test.
+
 ## What it checks
 
 **Per tool**
